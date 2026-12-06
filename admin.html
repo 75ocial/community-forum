@@ -7,48 +7,68 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">75ocial Admin</div>
-        <div class="nav-links">
-            <a href="index.html">Forum</a>
-            <a href="categories.html">Categories</a>
-            <a href="blog.html">Blogs</a>
-            <a href="shop.html">Shop</a>
-            <a href="login.html">Logout</a>
+    <header class="site-header">
+        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="site-title">75ocial Admin</a>
+            <nav class="main-nav">
+                <a href="index.html">Forum</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blogs</a>
+                <a href="shop.html">Shop</a>
+                <a href="login.html">Logout</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <div class="container">
-        <h1>Admin Control Panel</h1>
-        <p class="subtitle">Manage your forum - threads, categories, users, and access</p>
+    <div class="wrap">
+        <div class="content-area">
+            <h1 class="page-title">Admin Control Panel</h1>
+            <p class="page-subtitle">Manage your forum - threads, categories, users, and access</p>
 
-        <div class="threads-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
-            <div class="thread-card">
-                <h3>Thread Management</h3>
-                <p>Create, edit, or delete threads</p>
-                <button onclick="alert('Coming soon')" style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:4px;cursor:pointer;">Manage Threads</button>
-            </div>
-            <div class="thread-card">
-                <h3>Category Settings</h3>
-                <p>Set free or paid access per category</p>
-                <button onclick="alert('Coming soon')" style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:4px;cursor:pointer;">Manage Categories</button>
-            </div>
-            <div class="thread-card">
-                <h3>Paid Access Control</h3>
-                <p>Manage paid user subscriptions</p>
-                <button onclick="alert('Coming soon')" style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:4px;cursor:pointer;">Manage Users</button>
-            </div>
-            <div class="thread-card">
-                <h3>Blog Management</h3>
-                <p>Create and edit blog posts</p>
-                <button onclick="alert('Coming soon')" style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:4px;cursor:pointer;">Manage Blogs</button>
-            </div>
-            <div class="thread-card">
-                <h3>Shop Management</h3>
-                <p>Add and manage shop items</p>
-                <button onclick="alert('Coming soon')" style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:4px;cursor:pointer;">Manage Shop</button>
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>Thread Management</h3>
+                    <p>Create, edit, or delete threads</p>
+                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Threads</button>
+                </div>
+                <div class="admin-card">
+                    <h3>Category Settings</h3>
+                    <p>Set free or paid access per category</p>
+                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Categories</button>
+                </div>
+                <div class="admin-card">
+                    <h3>Paid Access Control</h3>
+                    <p>Manage paid user subscriptions</p>
+                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Users</button>
+                </div>
+                <div class="admin-card">
+                    <h3>Blog Management</h3>
+                    <p>Create and edit blog posts</p>
+                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Blogs</button>
+                </div>
+                <div class="admin-card">
+                    <h3>Shop Management</h3>
+                    <p>Add and manage shop items</p>
+                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Shop</button>
+                </div>
             </div>
         </div>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h2 class="widget-title">Admin Tools</h2>
+                <ul class="category-list">
+                    <li><a href="#">View Statistics</a></li>
+                    <li><a href="#">Moderate Content</a></li>
+                    <li><a href="#">Manage Users</a></li>
+                    <li><a href="#">Site Settings</a></li>
+                </ul>
+            </div>
+        </aside>
     </div>
+
+    <footer>
+        <p>&copy; 2026 75ocial Forum Admin. Made for hackers and developers.</p>
+    </footer>
 </body>
 </html>
