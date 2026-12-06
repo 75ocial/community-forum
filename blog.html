@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs - 75ocial Forum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">75ocial Forum</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="blog.html">Blogs</a>
+            <a href="shop.html">Shop</a>
+            <a href="login.html">Login</a>
+            <a href="create-thread.html" class="btn-primary">Create Post</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Blog Section</h1>
+        <p class="subtitle">Read and share community blog posts</p>
+
+        <div class="threads-grid" id="blogsGrid">
+            <!-- Blog posts loaded dynamically -->
+        </div>
+    </div>
+
+    <script>
+        const blogs = [
+            { title: "Welcome to 75ocial Blogs", content: "Our official blog section for announcements and updates.", author: "Admin", date: "2026-12-06" },
+            { title: "Getting Started with Forum", content: "Learn how to create threads and participate in discussions.", author: "Admin", date: "2026-12-06" }
+        ];
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('blogsGrid');
+            grid.innerHTML = blogs.map(b => `
+                <div class="thread-card">
+                    <h3>${b.title}</h3>
+                    <p>${b.content}</p>
+                    <div class="thread-meta">
+                        <span>${b.author}</span>
+                        <span>${b.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>
