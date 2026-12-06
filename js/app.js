@@ -226,6 +226,7 @@ ${related.length ? `<aside class="related"><h2>More in ${escape(sectionName(thre
     const previewText = document.getElementById("preview-text");
 
     section.innerHTML = BOARD.sections.map((item) => `<option value="${escape(item.slug)}">${escape(item.name)}</option>`).join("");
+    section.value = "research";
 
     const format = (value) => value
       .replace(/`([^`]+)`/g, "<code>$1</code>")
