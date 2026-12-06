@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - 75ocial Forum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">75ocial Forum</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="blog.html">Blogs</a>
+            <a href="shop.html">Shop</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Login / Register</h1>
+        <p class="subtitle">Access your account</p>
+
+        <div class="thread-card" style="max-width: 400px;">
+            <form id="loginForm">
+                <div style="margin-bottom: 1rem;">
+                    <label>Email <span style="color:red;">*</span></label><br>
+                    <input type="email" id="email" required style="width:100%; padding:0.5rem; margin-top:0.3rem;" placeholder="you@example.com">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Password <span style="color:red;">*</span></label><br>
+                    <input type="password" id="password" required style="width:100%; padding:0.5rem; margin-top:0.3rem;" placeholder="Password">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>
+                        <input type="checkbox" id="paid"> Paid Member (Access to private/paid threads)
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; padding:0.8rem; cursor:pointer; border:none;">Login</button>
+            </form>
+            <p style="margin-top:1rem; text-align:center; color:#7f8c8d;">
+                Don't have an account? <a href="#" style="color:#e74c3c;">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            const isPaid = document.getElementById('paid').checked;
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('userPaid', isPaid);
+            alert('Login successful!' + (isPaid ? ' Paid access enabled.' : ''));
+            window.location.href = 'index.html';
+        };
+    </script>
+</body>
+</html>
