@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Thread - 75ocial Forum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">75ocial Forum</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="blog.html">Blogs</a>
+            <a href="shop.html">Shop</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Create New Thread</h1>
+        <p class="subtitle">Start a new discussion</p>
+
+        <div class="thread-card" style="max-width: 600px;">
+            <form id="threadForm">
+                <div style="margin-bottom: 1rem;">
+                    <label>Title <span style="color:red;">*</span></label><br>
+                    <input type="text" id="title" required style="width:100%; padding:0.5rem; margin-top:0.3rem;" placeholder="Thread title">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Category</label><br>
+                    <select id="category" style="width:100%; padding:0.5rem; margin-top:0.3rem;">
+                        <option value="general">General Discussion</option>
+                        <option value="premium">Premium (Paid)</option>
+                        <option value="hacking">Hacking & Security</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Access Type</label><br>
+                    <select id="access" style="width:100%; padding:0.5rem; margin-top:0.3rem;">
+                        <option value="free">Free (Everyone)</option>
+                        <option value="paid">Paid Users Only</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Content <span style="color:red;">*</span></label><br>
+                    <textarea id="content" rows="6" required style="width:100%; padding:0.5rem; margin-top:0.3rem;" placeholder="Write your thread content..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; padding:0.8rem; cursor:pointer; border:none;">Create Thread</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('threadForm').onsubmit = (e) => {
+            e.preventDefault();
+            alert('Thread created! (Demo mode - data not saved)');
+            window.location.href = 'index.html';
+        };
+    </script>
+</body>
+</html>
