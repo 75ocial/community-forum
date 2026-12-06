@@ -1,70 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop - 75ocial Forum</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop - 75ocial</title>
+<meta name="description" content="Support the board: membership, the field manual and the free atlas dataset. No cart, no card data on this site.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12100f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="75ocial">
+<meta property="og:title" content="Shop - 75ocial">
+<meta property="og:description" content="Membership, the field manual and the free atlas dataset. No cart, no card data here.">
+<meta property="og:url" content="https://75ocial.github.io/community-forum/shop.html">
+<link rel="canonical" href="https://75ocial.github.io/community-forum/shop.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2312100f'/%3E%3Crect x='.5' y='.5' width='35' height='35' fill='none' stroke='%23c0392b'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23ece7dc'%3E75%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
-            <a href="index.html" class="site-title">75ocial Forum</a>
-            <nav class="main-nav">
-                <a href="index.html">Home</a>
-                <a href="categories.html">Categories</a>
-                <a href="blog.html">Blogs</a>
-                <a href="shop.html">Shop</a>
-                <a href="login.html">Login</a>
-            </nav>
-        </div>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="wrap">
-        <div class="content-area">
-            <h1 class="page-title">Shop Section</h1>
-            <p class="page-subtitle">Browse marketplace items</p>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-left">75ocial<span class="sep">/</span>community-forum</span>
+    <span class="topbar-mid"><span class="dot" aria-hidden="true"></span>public site &middot; no accounts</span>
+    <a class="topbar-right" href="https://github.com/75ocial/community-forum">source <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</div>
 
-            <div class="thread-list" id="shopGrid">
-                <!-- Shop items loaded dynamically -->
-            </div>
-        </div>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="index.html" aria-label="75ocial forum home">
+      <span class="brand-mark" aria-hidden="true">75</span>
+      <span class="wordmark">75ocial</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-tag">community forum</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="index.html">Forum</a>
+      <a href="categories.html">Categories</a>
+      <a href="blog.html">Blog</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="login.html">Membership</a>
+      <a class="btn btn-red btn-sm" href="create-thread.html">New thread</a>
+    </nav>
+  </div>
+</header>
 
-        <aside class="sidebar">
-            <div class="widget">
-                <h2 class="widget-title">Shop Categories</h2>
-                <ul class="category-list">
-                    <li><a href="#">Memberships</a></li>
-                    <li><a href="#">Badges</a></li>
-                    <li><a href="#">Digital Goods</a></li>
-                </ul>
-            </div>
-        </aside>
+<main id="main">
+  <div class="wrap page-head">
+    <p class="kicker">Shop</p>
+    <h1>Support the board. Keep your data.</h1>
+    <p class="lede">Three things, none of which need a cart, an account or your card details on this site. Paid items are delivered by an external checkout; the free dataset is just a link.</p>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="shop-note">
+      <div>
+        <h2>How checkout works</h2>
+        <p>This site is static. It cannot take a payment, and it will not pretend to. When a paid item is configured, its button takes you to an external checkout provider. The provider holds the payment details; GitHub holds the identity for access. We hold neither.</p>
+      </div>
+      <ol class="shop-flow">
+        <li>Pick an item.</li>
+        <li>Pay at the provider (card data never touches 75ocial).</li>
+        <li>Get a GitHub invite to the supporters repository.</li>
+        <li>Read the paid threads there, not here.</li>
+      </ol>
     </div>
 
-    <footer>
-        <p>&copy; 2026 75ocial Forum. Made for hackers and developers.</p>
-    </footer>
+    <div class="card-grid" id="shop-grid"></div>
+    <noscript>
+      <p class="panel-note">The shop list needs JavaScript. Items: Supporter membership, Field Manual PDF, free atlas snapshot.</p>
+    </noscript>
 
-    <script>
-        const items = [
-            { name: "Premium Membership", price: "$9.99/mo", desc: "Access to paid/private threads" },
-            { name: "Forum Badge", price: "$4.99", desc: "Custom badge for your profile" }
-        ];
-        document.addEventListener('DOMContentLoaded', () => {
-            const grid = document.getElementById('shopGrid');
-            grid.innerHTML = items.map(i => `
-                <div class="thread-item">
-                    <div class="thread-meta-bar">
-                        <span class="badge badge-free">Shop</span>
-                        <strong>${i.price}</strong>
-                    </div>
-                    <a href="#" class="thread-title">${i.name}</a>
-                    <p class="thread-excerpt">${i.desc}</p>
-                    <button style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:6px;cursor:pointer;">Buy</button>
-                </div>
-            `).join('');
-        });
-    </script>
+    <div class="shop-faq">
+      <details>
+        <summary>Why is there no cart?</summary>
+        <p>A cart means a session, which means storing something about you. One item, one external checkout, nothing to keep.</p>
+      </details>
+      <details>
+        <summary>Will you ever see my card number?</summary>
+        <p>No. Payment happens on the provider's domain. This site has no server to receive it and no script from the provider.</p>
+      </details>
+      <details>
+        <summary>Can I get paid access without paying?</summary>
+        <p>Ask. We trade access for useful research, corrections or a tool we end up using. Open a thread in <a href="categories.html#s-requests">Requests</a>.</p>
+      </details>
+      <details>
+        <summary>What if I stop paying?</summary>
+        <p>The GitHub team invite is removed at the end of the period. Your public posts stay public; the private repository access ends.</p>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <p><strong>75ocial</strong> is a public board for developers and hackers. Threads are GitHub issues; the site is a read-only rendering of the ones marked <code>published</code>.</p>
+      <p class="muted">No cookies, no analytics, no account on this site. Nothing here is an endorsement; research responsibly and within the law.</p>
+    </div>
+    <div class="footer-links">
+      <a href="categories.html">Categories</a>
+      <a href="blog.html">Blog</a>
+      <a href="shop.html">Shop</a>
+      <a href="https://github.com/75ocial/community-forum">Source</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span id="year">2026</span> 75ocial</span>
+    <span class="footer-note">hand-written &middot; no webfonts &middot; no trackers</span>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="mb-primary" href="create-thread.html">New thread</a>
+  <a href="categories.html">Categories</a>
+</div>
+
+<script src="js/app.js" defer></script>
 </body>
 </html>

@@ -1,74 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - 75ocial Forum</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderation - 75ocial</title>
+<meta name="description" content="How 75ocial is moderated: labels, review, and the public record on GitHub.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12100f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://75ocial.github.io/community-forum/admin.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2312100f'/%3E%3Crect x='.5' y='.5' width='35' height='35' fill='none' stroke='%23c0392b'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23ece7dc'%3E75%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
-            <a href="index.html" class="site-title">75ocial Admin</a>
-            <nav class="main-nav">
-                <a href="index.html">Forum</a>
-                <a href="categories.html">Categories</a>
-                <a href="blog.html">Blogs</a>
-                <a href="shop.html">Shop</a>
-                <a href="login.html">Logout</a>
-            </nav>
-        </div>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="wrap">
-        <div class="content-area">
-            <h1 class="page-title">Admin Control Panel</h1>
-            <p class="page-subtitle">Manage your forum - threads, categories, users, and access</p>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-left">75ocial<span class="sep">/</span>community-forum</span>
+    <span class="topbar-mid"><span class="dot" aria-hidden="true"></span>public site &middot; no accounts</span>
+    <a class="topbar-right" href="https://github.com/75ocial/community-forum">source <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</div>
 
-            <div class="admin-grid">
-                <div class="admin-card">
-                    <h3>Thread Management</h3>
-                    <p>Create, edit, or delete threads</p>
-                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Threads</button>
-                </div>
-                <div class="admin-card">
-                    <h3>Category Settings</h3>
-                    <p>Set free or paid access per category</p>
-                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Categories</button>
-                </div>
-                <div class="admin-card">
-                    <h3>Paid Access Control</h3>
-                    <p>Manage paid user subscriptions</p>
-                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Users</button>
-                </div>
-                <div class="admin-card">
-                    <h3>Blog Management</h3>
-                    <p>Create and edit blog posts</p>
-                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Blogs</button>
-                </div>
-                <div class="admin-card">
-                    <h3>Shop Management</h3>
-                    <p>Add and manage shop items</p>
-                    <button onclick="alert('Coming soon')" class="btn-admin">Manage Shop</button>
-                </div>
-            </div>
-        </div>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="index.html" aria-label="75ocial forum home">
+      <span class="brand-mark" aria-hidden="true">75</span>
+      <span class="wordmark">75ocial</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-tag">community forum</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="index.html">Forum</a>
+      <a href="categories.html">Categories</a>
+      <a href="blog.html">Blog</a>
+      <a href="shop.html">Shop</a>
+      <a href="login.html">Membership</a>
+      <a class="btn btn-red btn-sm" href="create-thread.html">New thread</a>
+    </nav>
+  </div>
+</header>
 
-        <aside class="sidebar">
-            <div class="widget">
-                <h2 class="widget-title">Admin Tools</h2>
-                <ul class="category-list">
-                    <li><a href="#">View Statistics</a></li>
-                    <li><a href="#">Moderate Content</a></li>
-                    <li><a href="#">Manage Users</a></li>
-                    <li><a href="#">Site Settings</a></li>
-                </ul>
-            </div>
-        </aside>
+<main id="main">
+  <div class="wrap page-head">
+    <p class="kicker">Maintainers</p>
+    <h1>Moderation, in public.</h1>
+    <p class="lede">There are no moderation buttons on this site, and no admin login to steal. Every action is a label or a comment on a GitHub issue, performed by a maintainer with GitHub's own permissions.</p>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Label</th><th>Means</th><th>Who sees it</th></tr></thead>
+        <tbody>
+          <tr><td><code>needs-review</code></td><td>New or edited. Not on the site yet.</td><td>Everyone</td></tr>
+          <tr><td><code>published</code></td><td>Approved and rendered by the build.</td><td>Everyone</td></tr>
+          <tr><td><code>rejected</code></td><td>Does not meet the rules. Closed with a reason.</td><td>Everyone</td></tr>
+          <tr><td><code>locked</code></td><td>Kept for the record, closed to replies.</td><td>Everyone</td></tr>
+          <tr><td><code>trusted</code></td><td>Known author; future threads publish without review.</td><td>Everyone</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <footer>
-        <p>&copy; 2026 75ocial Forum Admin. Made for hackers and developers.</p>
-    </footer>
+    <div class="prose-page">
+      <h2>The queue, as links</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/75ocial/75ocial.github.io/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-review">Review queue <span>needs-review &middot; open</span></a></li>
+        <li><a href="https://github.com/75ocial/75ocial.github.io/issues?q=is%3Aissue+label%3Apublished">Published threads <span>published</span></a></li>
+        <li><a href="https://github.com/75ocial/75ocial.github.io/issues?q=is%3Aissue+label%3Arejected">Rejected, with reasons <span>rejected</span></a></li>
+        <li><a href="https://github.com/75ocial/75ocial.github.io/issues?q=is%3Aissue+label%3Alocked">Locked for the record <span>locked</span></a></li>
+        <li><a href="https://github.com/75ocial/75ocial.github.io/issues">All threads <span>issues</span></a></li>
+        <li><a href="https://github.com/75ocial/75ocial.github.io/blob/main/MODERATION.md">Moderation policy <span>MODERATION.md</span></a></li>
+        <li><a href="https://github.com/75ocial/75ocial.github.io/blob/main/.github/ISSUE_TEMPLATE/thread.yml">The thread form <span>thread.yml</span></a></li>
+      </ul>
+
+      <h2>Refused, every time</h2>
+      <ul>
+        <li>Stolen data, credential dumps, cracked accounts, pirated courses or software.</li>
+        <li>Doxxing: real names, faces, addresses, phone numbers, customer data. Blur it or leave it out.</li>
+        <li>Live malware or credential-collecting pages. Hashes, defanged IOCs and sandbox links instead.</li>
+        <li>Requests or instructions to attack a named target without authorisation.</li>
+        <li>Fraud, scams, harassment, or recruiting for any of those.</li>
+      </ul>
+
+      <h2>What a maintainer needs</h2>
+      <p>Write access to the issue tracker and the labels. That is GitHub's permission model, not ours. There is deliberately no separate admin password, no hidden panel and no client-side "access control" that a browser console could bypass.</p>
+
+      <h2>If you see something</h2>
+      <p>Use GitHub's report button on the issue, or email <a href="mailto:75ocial@nevermailme.com">75ocial@nevermailme.com</a>. Harassment is removed first and discussed second.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <p><strong>75ocial</strong> is a public board for developers and hackers. Threads are GitHub issues; the site is a read-only rendering of the ones marked <code>published</code>.</p>
+      <p class="muted">No cookies, no analytics, no account on this site. Nothing here is an endorsement; research responsibly and within the law.</p>
+    </div>
+    <div class="footer-links">
+      <a href="categories.html">Categories</a>
+      <a href="blog.html">Blog</a>
+      <a href="shop.html">Shop</a>
+      <a href="https://github.com/75ocial/community-forum">Source</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span id="year">2026</span> 75ocial</span>
+    <span class="footer-note">hand-written &middot; no webfonts &middot; no trackers</span>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="mb-primary" href="create-thread.html">New thread</a>
+  <a href="categories.html">Categories</a>
+</div>
+
+<script src="js/app.js" defer></script>
 </body>
 </html>

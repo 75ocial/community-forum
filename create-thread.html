@@ -1,82 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Thread - 75ocial Forum</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New thread - 75ocial</title>
+<meta name="description" content="Write a thread and post it to GitHub or send it by email. Nothing is stored on this site.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12100f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="75ocial">
+<meta property="og:title" content="New thread - 75ocial">
+<meta property="og:description" content="Write once, post to GitHub or email. Nothing stored here.">
+<meta property="og:url" content="https://75ocial.github.io/community-forum/create-thread.html">
+<link rel="canonical" href="https://75ocial.github.io/community-forum/create-thread.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2312100f'/%3E%3Crect x='.5' y='.5' width='35' height='35' fill='none' stroke='%23c0392b'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23ece7dc'%3E75%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
-            <a href="index.html" class="site-title">75ocial Forum</a>
-            <nav class="main-nav">
-                <a href="index.html">Home</a>
-                <a href="categories.html">Categories</a>
-                <a href="blog.html">Blogs</a>
-                <a href="shop.html">Shop</a>
-                <a href="login.html">Login</a>
-            </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-left">75ocial<span class="sep">/</span>community-forum</span>
+    <span class="topbar-mid"><span class="dot" aria-hidden="true"></span>public site &middot; no accounts</span>
+    <a class="topbar-right" href="https://github.com/75ocial/community-forum">source <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="index.html" aria-label="75ocial forum home">
+      <span class="brand-mark" aria-hidden="true">75</span>
+      <span class="wordmark">75ocial</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-tag">community forum</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="index.html">Forum</a>
+      <a href="categories.html">Categories</a>
+      <a href="blog.html">Blog</a>
+      <a href="shop.html">Shop</a>
+      <a href="login.html">Membership</a>
+      <a class="btn btn-red btn-sm" href="create-thread.html" aria-current="page">New thread</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="kicker">Composer</p>
+    <h1>Write once. Post where the record lives.</h1>
+    <p class="lede">Nothing you type here is sent anywhere or saved by this page. The GitHub button opens GitHub with your draft; the email button opens your own mail app.</p>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="composer">
+      <form class="form-card" id="thread-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="f-kind">Prefix</label>
+            <select id="f-kind">
+              <option>Guide</option>
+              <option>Tool</option>
+              <option>Question</option>
+              <option>Release</option>
+              <option>Request</option>
+              <option>Field notes</option>
+              <option>OPSEC</option>
+              <option>Meta</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-section">Section</label>
+            <select id="f-section"></select>
+          </div>
         </div>
-    </header>
 
-    <div class="wrap">
-        <div class="content-area">
-            <h1 class="page-title">Create New Thread</h1>
-            <p class="page-subtitle">Start a new discussion</p>
-
-            <div class="create-thread-card">
-                <form id="threadForm">
-                    <div class="form-group">
-                        <label class="form-label">Title <span style="color:#e74c3c;">*</span></label>
-                        <input type="text" id="title" required class="form-control" placeholder="Thread title">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Category</label>
-                        <select id="category" class="form-select">
-                            <option value="general">General Discussion</option>
-                            <option value="premium">Premium (Paid)</option>
-                            <option value="hacking">Hacking & Security</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Access Type</label>
-                        <select id="access" class="form-select">
-                            <option value="free">Free (Everyone)</option>
-                            <option value="paid">Paid Users Only</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Content <span style="color:#e74c3c;">*</span></label>
-                        <textarea id="content" rows="6" required class="form-control" placeholder="Write your thread content..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit">Create Thread</button>
-                </form>
-            </div>
+        <div class="field">
+          <label for="f-title">Title</label>
+          <input id="f-title" type="text" maxlength="120" placeholder="What did you find, build or break?" autocomplete="off">
         </div>
 
-        <aside class="sidebar">
-            <div class="widget">
-                <h2 class="widget-title">Tips</h2>
-                <ul class="category-list">
-                    <li><a href="#">Use clear titles</a></li>
-                    <li><a href="#">Choose the right category</a></li>
-                    <li><a href="#">Set paid access for premium content</a></li>
-                </ul>
-            </div>
-        </aside>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-tags">Tags (optional)</label>
+            <input id="f-tags" type="text" maxlength="80" placeholder="osint, phishing, dns" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-name">Name (only for email)</label>
+            <input id="f-name" type="text" maxlength="40" placeholder="How to credit you" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-body">Post</label>
+          <textarea id="f-body" placeholder="What it is:&#10;&#10;What I did:&#10;&#10;What I found:&#10;&#10;What to do with it:"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-red" id="btn-github" type="button">Open in GitHub <span aria-hidden="true">&#8599;</span></button>
+          <button class="btn btn-ghost" id="btn-email" type="button">Email it instead</button>
+          <button class="btn btn-ghost" id="btn-clear" type="button">Clear</button>
+        </div>
+        <p class="form-hint" id="compose-status" aria-live="polite">
+          No backend on this page. No cookies. No draft saved. GitHub needs an account; email does not.
+        </p>
+      </form>
+
+      <aside class="preview-card" aria-label="Preview">
+        <div class="preview-head"><span>Preview</span><span>local only</span></div>
+        <h2 class="preview-title" id="preview-title">Untitled thread</h2>
+        <p class="preview-meta" id="preview-meta">Section &middot; tags &middot; author</p>
+        <div class="preview-text" id="preview-text"><p class="preview-empty">Start typing; the preview appears here.</p></div>
+      </aside>
     </div>
 
-    <footer>
-        <p>&copy; 2026 75ocial Forum. Made for hackers and developers.</p>
-    </footer>
+    <div class="privacy-note">
+      <h2>What happens to your words</h2>
+      <p>Nothing, until you choose. GitHub receives the draft if you press the GitHub button; your mail provider receives it if you press email. This page stores no draft, sets no cookie and makes no request of its own. A maintainer reviews every thread before it appears on the site.</p>
+    </div>
+  </div>
+</main>
 
-    <script>
-        document.getElementById('threadForm').onsubmit = (e) => {
-            e.preventDefault();
-            alert('Thread created! (Demo mode - data not saved)');
-            window.location.href = 'index.html';
-        };
-    </script>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <p><strong>75ocial</strong> is a public board for developers and hackers. Threads are GitHub issues; the site is a read-only rendering of the ones marked <code>published</code>.</p>
+      <p class="muted">No cookies, no analytics, no account on this site. Nothing here is an endorsement; research responsibly and within the law.</p>
+    </div>
+    <div class="footer-links">
+      <a href="categories.html">Categories</a>
+      <a href="blog.html">Blog</a>
+      <a href="shop.html">Shop</a>
+      <a href="https://github.com/75ocial/community-forum">Source</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span id="year">2026</span> 75ocial</span>
+    <span class="footer-note">hand-written &middot; no webfonts &middot; no trackers</span>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="mb-primary" href="create-thread.html">New thread</a>
+  <a href="categories.html">Categories</a>
+</div>
+
+<script src="js/app.js" defer></script>
 </body>
 </html>
