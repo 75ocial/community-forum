@@ -7,25 +7,44 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">75ocial Forum</div>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="categories.html">Categories</a>
-            <a href="blog.html">Blogs</a>
-            <a href="shop.html">Shop</a>
-            <a href="login.html">Login</a>
+    <header class="site-header">
+        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="site-title">75ocial Forum</a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blogs</a>
+                <a href="shop.html">Shop</a>
+                <a href="login.html">Login</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <div class="container">
-        <h1>Shop Section</h1>
-        <p class="subtitle">Browse marketplace items</p>
+    <div class="wrap">
+        <div class="content-area">
+            <h1 class="page-title">Shop Section</h1>
+            <p class="page-subtitle">Browse marketplace items</p>
 
-        <div class="threads-grid" id="shopGrid">
-            <!-- Shop items loaded dynamically -->
+            <div class="thread-list" id="shopGrid">
+                <!-- Shop items loaded dynamically -->
+            </div>
         </div>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h2 class="widget-title">Shop Categories</h2>
+                <ul class="category-list">
+                    <li><a href="#">Memberships</a></li>
+                    <li><a href="#">Badges</a></li>
+                    <li><a href="#">Digital Goods</a></li>
+                </ul>
+            </div>
+        </aside>
     </div>
+
+    <footer>
+        <p>&copy; 2026 75ocial Forum. Made for hackers and developers.</p>
+    </footer>
 
     <script>
         const items = [
@@ -35,13 +54,14 @@
         document.addEventListener('DOMContentLoaded', () => {
             const grid = document.getElementById('shopGrid');
             grid.innerHTML = items.map(i => `
-                <div class="thread-card">
-                    <h3>${i.name}</h3>
-                    <p>${i.desc}</p>
-                    <div class="thread-meta">
+                <div class="thread-item">
+                    <div class="thread-meta-bar">
+                        <span class="badge badge-free">Shop</span>
                         <strong>${i.price}</strong>
-                        <button style="background:#e74c3c;color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:4px;cursor:pointer;">Buy</button>
                     </div>
+                    <a href="#" class="thread-title">${i.name}</a>
+                    <p class="thread-excerpt">${i.desc}</p>
+                    <button style="background:#e74c3c;color:#fff;border:none;padding:0.5rem 1rem;border-radius:6px;cursor:pointer;">Buy</button>
                 </div>
             `).join('');
         });
