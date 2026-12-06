@@ -7,26 +7,45 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">75ocial Forum</div>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="categories.html">Categories</a>
-            <a href="blog.html">Blogs</a>
-            <a href="shop.html">Shop</a>
-            <a href="login.html">Login</a>
-            <a href="create-thread.html" class="btn-primary">Create Thread</a>
+    <header class="site-header">
+        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="site-title">75ocial Forum</a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blogs</a>
+                <a href="shop.html">Shop</a>
+                <a href="login.html">Login</a>
+                <a href="create-thread.html" class="btn-create">Create Thread</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <div class="container">
-        <h1>Community Threads</h1>
-        <p class="subtitle">Join the discussion - create or reply to threads</p>
+    <div class="wrap">
+        <div class="content-area">
+            <h1 class="page-title">Community Threads</h1>
+            <p class="page-subtitle">Join the discussion - create or reply to threads</p>
 
-        <div class="threads-grid" id="threadsGrid">
-            <!-- Threads loaded dynamically -->
+            <div class="thread-list" id="threadsGrid">
+                <!-- Threads loaded dynamically -->
+            </div>
         </div>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h2 class="widget-title">Categories</h2>
+                <ul class="category-list">
+                    <li><a href="#">General Discussion <span class="badge badge-free">Free</span></a></li>
+                    <li><a href="#">Premium <span class="badge badge-paid">Paid</span></a></li>
+                    <li><a href="#">Hacking & Security <span class="badge badge-free">Free</span></a></li>
+                </ul>
+            </div>
+        </aside>
     </div>
+
+    <footer>
+        <p>&copy; 2026 75ocial Forum. Made for hackers and developers.</p>
+    </footer>
 
     <script src="js/app.js"></script>
 </body>
