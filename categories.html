@@ -7,26 +7,46 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">75ocial Forum</div>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="categories.html">Categories</a>
-            <a href="blog.html">Blogs</a>
-            <a href="shop.html">Shop</a>
-            <a href="login.html">Login</a>
-            <a href="create-thread.html" class="btn-primary">Create Thread</a>
+    <header class="site-header">
+        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="site-title">75ocial Forum</a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blogs</a>
+                <a href="shop.html">Shop</a>
+                <a href="login.html">Login</a>
+                <a href="create-thread.html" class="btn-create">Create Thread</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <div class="container">
-        <h1>Forum Categories</h1>
-        <p class="subtitle">Browse and join discussions by category</p>
+    <div class="wrap">
+        <div class="content-area">
+            <h1 class="page-title">Forum Categories</h1>
+            <p class="page-subtitle">Browse and join discussions by category</p>
 
-        <div class="threads-grid" id="categoriesGrid">
-            <!-- Categories loaded dynamically -->
+            <div class="thread-list" id="categoriesGrid">
+                <!-- Categories loaded dynamically -->
+            </div>
         </div>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h2 class="widget-title">Quick Links</h2>
+                <ul class="category-list">
+                    <li><a href="index.html">View All Threads</a></li>
+                    <li><a href="create-thread.html">Create New Thread</a></li>
+                    <li><a href="blog.html">Read Blogs</a></li>
+                    <li><a href="shop.html">Visit Shop</a></li>
+                </ul>
+            </div>
+        </aside>
     </div>
+
+    <footer>
+        <p>&copy; 2026 75ocial Forum. Made for hackers and developers.</p>
+    </footer>
 
     <script src="js/app.js"></script>
     <script>
@@ -34,14 +54,16 @@
             const grid = document.getElementById('categoriesGrid');
             grid.innerHTML = categories.map(c => {
                 const badge = c.access === 'paid' ?
-                    '<span class="paid-badge">Paid Access</span>' :
-                    '<span class="free-badge">Free</span>';
+                    '<span class="badge badge-paid">Paid Access</span>' :
+                    '<span class="badge badge-free">Free</span>';
                 return `
-                    <div class="thread-card">
-                        ${badge}
-                        <h3>${c.name}</h3>
-                        <p>Category: ${c.id}</p>
-                        <a href="index.html" style="color:#e74c3c; text-decoration:none;">View Threads</a>
+                    <div class="thread-item">
+                        <div class="thread-meta-bar">
+                            ${badge}
+                            <span>${c.id}</span>
+                        </div>
+                        <a href="#" class="thread-title">${c.name}</a>
+                        <p class="thread-excerpt">Category: ${c.id}</p>
                     </div>
                 `;
             }).join('');
