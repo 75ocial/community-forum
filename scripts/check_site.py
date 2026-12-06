@@ -101,8 +101,15 @@ if re.search(r"style\s*[:=]", public_js):
 admin_js = (ROOT / "js" / "admin.js").read_text(encoding="utf-8")
 if "api.github.com" not in admin_js:
     fail("js/admin.js should talk to api.github.com")
-if "localStorage" in admin_js:
+if re.search(r"localStorage\s*[.\[]", admin_js):
     fail("js/admin.js must not use localStorage")
+stored = re.findall(r"sessionStorage\.setItem\(\s*([^,]+)", admin_js)
+if stored != ["USER_KEY"]:
+    fail(f"js/admin.js must store only the username (found {stored})")
+if "sessionStorage.getItem(USER_KEY)" not in admin_js:
+    fail("js/admin.js should read only the saved username")
+if "LEGACY_TOKEN_KEY" not in admin_js or "removeItem(LEGACY_TOKEN_KEY)" not in admin_js:
+    fail("js/admin.js should delete the legacy stored token")
 
 if problems:
     print(f"{len(problems)} problem(s):")

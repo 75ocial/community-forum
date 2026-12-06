@@ -52,10 +52,10 @@ into a machine you do not control.
 
 - No cookies, no analytics, no third-party scripts or fonts.
 - No account, password, email or member database on this site.
-- The public pages use no browser storage at all. Only the admin panel uses
-  `sessionStorage`, for the GitHub token, by design.
-- The only identity is GitHub's, and the only payment data is what your wallet
-  sends - neither reaches this site.
+- The public pages use no browser storage at all.
+- The admin panel **never stores the token**: it lives in memory, is sent only to `api.github.com`, and dies on reload or sign-out. Only the public GitHub username is kept, in `sessionStorage`, for the tab's header.
+- Anyone with a GitHub token can view the panel read-only; only `ownerLogin` can commit changes.
+- The only identity is GitHub's, and the only payment data is what your wallet sends - neither reaches this site.
 
 ## Local preview
 

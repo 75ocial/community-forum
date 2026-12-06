@@ -9,9 +9,11 @@
   const REPO = "75ocial/community-forum";
   const BRANCH = "main";
   const FILE = "data/board.json";
-  const TOKEN_KEY = "75ocial-admin-token";
+  const USER_KEY = "75ocial-admin-user";
+  const LEGACY_TOKEN_KEY = "75ocial-admin-token";
+  const SOURCE = "https://github.com/75ocial/community-forum/blob/main/js/admin.js";
   const app = document.getElementById("admin-app");
-  const state = { token: null, user: null, data: null, sha: null, tab: "threads", editing: null, saving: false };
+  const state = { token: null, user: null, isOwner: false, data: null, sha: null, tab: "threads", editing: null, saving: false };
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -124,24 +126,34 @@
 
   /* ----------------------------------------------------------------- login */
   function renderLogin(message = "") {
+    const lastUser = (() => { try { return sessionStorage.getItem(USER_KEY) || ""; } catch { return ""; } })();
     app.innerHTML = `<div class="admin-login">
       <div class="panel-head">Staff access <span class="badge badge-staff">GitHub only</span></div>
       <div class="panel-body">
         <h1>Admin panel</h1>
-        <p>Only the board owner can sign in. There is no password account and no member database - your GitHub token is the key.</p>
+        <p>${lastUser ? `Last session: <b>@${esc(lastUser)}</b>. The token was discarded.` : "Only a GitHub account can sign in."} There is no password account and no member database - your GitHub token is the key.</p>
         <ol>
           <li>Open <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">fine-grained tokens</a> and create one.</li>
           <li>Repository access: only <code>${REPO}</code>.</li>
-          <li>Permissions: <b>Contents - Read and write</b>, <b>Metadata - Read</b>.</li>
-          <li>Paste it below. It stays in this tab and goes only to api.github.com.</li>
+          <li>Permissions: <b>Contents - Read and write</b> (read-only if you only want to browse), <b>Metadata - Read</b>.</li>
+          <li>Paste it below. It is never saved.</li>
         </ol>
         <div class="field">
           <label for="admin-token">GitHub token</label>
           <input id="admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
         </div>
-        <div class="admin-actions"><button class="btn btn-red" id="admin-signin" type="button">Sign in</button></div>
+        <div class="admin-actions">
+          <button class="btn btn-red" id="admin-signin" type="button">Sign in</button>
+          <button class="btn btn-ghost" id="admin-reveal" type="button">Show</button>
+        </div>
         <p class="status-line ${message ? "err" : ""}" id="admin-message">${esc(message)}</p>
-        <p class="form-hint">No cookie is set. The token is kept in <code>sessionStorage</code> for this tab only and is cleared when you sign out or close it.</p>
+
+        <div class="trust-box">
+          <p><b>The token is never saved.</b> Not in a cookie, not in <code>localStorage</code>, not in <code>sessionStorage</code>, not on a server. It lives in this page's memory and is gone when you reload or sign out.</p>
+          <p><b>Only your public username is kept</b>, for this tab, so the header can show who is signed in. Nothing else about you is stored.</p>
+          <p><b>Nothing is sent anywhere except GitHub.</b> The panel talks to <code>api.github.com</code> and to no other host. There is no analytics, no tracking pixel and no third-party script on this page.</p>
+          <p class="flush">Read the code before you paste a token: <a href="${SOURCE}" target="_blank" rel="noopener">js/admin.js on GitHub <span aria-hidden="true">&#8599;</span></a></p>
+        </div>
       </div>
     </div>`;
     const input = document.getElementById("admin-token");
@@ -150,10 +162,15 @@
       const token = input.value.trim();
       if (!token) return;
       state.token = token;
-      sessionStorage.setItem(TOKEN_KEY, token);
+      input.value = "";
       boot();
     };
     document.getElementById("admin-signin").addEventListener("click", go);
+    document.getElementById("admin-reveal").addEventListener("click", (event) => {
+      const shown = input.type === "text";
+      input.type = shown ? "password" : "text";
+      event.target.textContent = shown ? "Show" : "Hide";
+    });
     input.addEventListener("keydown", (event) => { if (event.key === "Enter") go(); });
   }
 
@@ -164,15 +181,13 @@
       const file = await gh(`/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`);
       const data = JSON.parse(fromB64(file.content));
       const owner = String(data.settings?.ownerLogin || "").toLowerCase();
-      if (!owner || user.login.toLowerCase() !== owner) {
-        throw new Error(`@${user.login} is not the board owner.`);
-      }
       state.user = user;
+      state.isOwner = Boolean(owner) && user.login.toLowerCase() === owner;
       state.data = data;
       state.sha = file.sha;
+      try { sessionStorage.setItem(USER_KEY, user.login); } catch { /* private mode */ }
       renderPanel();
     } catch (error) {
-      sessionStorage.removeItem(TOKEN_KEY);
       state.token = null;
       renderLogin(error.message || "Sign-in failed.");
     }
@@ -181,15 +196,16 @@
   /* ----------------------------------------------------------------- panel */
   function renderPanel() {
     app.innerHTML = `<div class="admin-bar">
-      <span class="admin-who">Signed in as <b>@${esc(state.user.login)}</b> &middot; ${esc(REPO)} &middot; ${esc(BRANCH)}</span>
+      <span class="admin-who">Signed in as <b>@${esc(state.user.login)}</b> &middot; ${state.isOwner ? "owner" : "read-only"} &middot; ${esc(REPO)} &middot; ${esc(BRANCH)}</span>
       <button class="btn btn-sm btn-ghost" id="admin-logout" type="button">Sign out</button>
     </div>
+    ${state.isOwner ? "" : `<div class="trust-box mt-10"><p class="flush">Read-only account. Only <b>@${esc(state.data.settings.ownerLogin)}</b> can change the board. Your username is kept for this tab; your token is not.</p></div>`}
     <div class="admin-tabs" role="tablist">${Object.entries(SCHEMA).map(([key, schema]) => `<button class="admin-tab" role="tab" data-tab="${key}" aria-selected="${key === state.tab}" type="button">${esc(schema.label)}</button>`).join("")}</div>
     <div class="admin-grid"><div class="admin-list" id="admin-list"></div><div class="admin-form" id="admin-form"></div></div>
     <p class="status-line" id="admin-status" aria-live="polite"></p>`;
     document.getElementById("admin-logout").addEventListener("click", () => {
-      sessionStorage.removeItem(TOKEN_KEY);
-      state.token = null; state.user = null; state.data = null; state.sha = null;
+      try { sessionStorage.removeItem(USER_KEY); } catch { /* ignore */ }
+      state.token = null; state.user = null; state.isOwner = false; state.data = null; state.sha = null;
       renderLogin();
     });
     app.querySelectorAll("[data-tab]").forEach((button) => {
@@ -275,8 +291,8 @@
       form.innerHTML = `<h2>${state.editing ? "Edit" : "New"} ${esc(schema.singular)}${current.title || current.name ? ": " + esc(current.title || current.name) : ""}</h2>
         ${schema.fields.map((field) => fieldHtml(field, current)).join("")}
         <div class="admin-actions">
-          <button class="btn btn-red" id="admin-save" type="button">${state.editing ? "Save &amp; commit" : "Publish"}</button>
-          ${state.editing ? '<button class="btn btn-ghost" id="admin-delete" type="button">Delete</button>' : ""}
+          <button class="btn btn-red" id="admin-save" type="button" ${state.isOwner ? "" : "disabled"}>${state.editing ? "Save &amp; commit" : "Publish"}</button>
+          ${state.editing && state.isOwner ? '<button class="btn btn-ghost" id="admin-delete" type="button">Delete</button>' : ""}
           <button class="btn btn-ghost" id="admin-cancel" type="button">Cancel</button>
         </div>`;
       document.getElementById("admin-delete").addEventListener("click", () => remove(state.editing));
@@ -302,6 +318,7 @@
 
   async function saveForm() {
     if (state.saving) return;
+    if (!state.isOwner) { status("Read-only account: only the owner can save.", true); return; }
     const values = readForm();
     if (state.tab === "settings") {
       state.data.settings = { ...state.data.settings, ...values };
@@ -326,6 +343,7 @@
   }
 
   async function remove(id) {
+    if (!state.isOwner) { status("Read-only account: only the owner can delete.", true); return; }
     if (!window.confirm("Delete this entry? The change is committed to GitHub.")) return;
     state.data[state.tab] = state.data[state.tab].filter((entry) => entry.id !== id);
     state.editing = null;
@@ -365,6 +383,8 @@
   }
 
   /* ------------------------------------------------------------------ boot */
-  const saved = sessionStorage.getItem(TOKEN_KEY);
-  if (saved) { state.token = saved; boot(); } else renderLogin();
+  // The token is never persisted. Drop the one older versions stored, then
+  // always start at the sign-in screen.
+  try { sessionStorage.removeItem(LEGACY_TOKEN_KEY); } catch { /* ignore */ }
+  renderLogin();
 })();

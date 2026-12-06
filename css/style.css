@@ -429,3 +429,11 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); letter-spacing: -.02em; }
 .flush { margin: 0; }
 .mt-10 { margin-top: 10px; }
 .mt-12 { margin-top: 12px; }
+
+/* ------------------------------------------------------------------- trust */
+.trust-box { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-left: 2px solid var(--green); background: var(--bg-2); }
+.trust-box p { margin: 0 0 .6em; color: var(--muted); font-size: .83rem; line-height: 1.6; }
+.trust-box p:last-child { margin-bottom: 0; }
+.trust-box b { color: var(--text); }
+.trust-box code { padding: 0 4px; background: var(--panel-3); border: 1px solid var(--line); font-size: .78rem; }
+.trust-box a { color: var(--red-2); }
