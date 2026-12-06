@@ -1,8 +1,7 @@
-# community-forum
+# 75ocial board
 
-The 75ocial board, as a static site. Hand-written HTML, CSS and one small
-JavaScript file. No framework, no webfonts, no third-party requests, no
-cookies, no `localStorage`.
+A staff-posted forum and Bitcoin shop, as a static site. Hand-written HTML,
+CSS and JavaScript. No framework, no webfonts, no third-party requests.
 
 Live: <https://75ocial.github.io/community-forum/>
 
@@ -10,40 +9,53 @@ Live: <https://75ocial.github.io/community-forum/>
 
 | File | Purpose |
 |---|---|
-| `index.html` | Forum front page: latest topics, sections, sidebar |
-| `categories.html` | Every section with all of its threads |
-| `thread.html?id=N` | One thread; free threads link to GitHub, paid ones explain the gate |
-| `create-thread.html` | Composer - opens GitHub or your mail app, stores nothing |
-| `blog.html` | Longer posts on architecture, research and privacy |
-| `shop.html` | Catalogue: membership, field manual, free dataset |
-| `login.html` | Membership tiers (there is no login form) |
-| `admin.html` | Moderation policy and links to the GitHub queue |
-| `css/style.css` | The whole design system |
-| `js/app.js` | Static data and rendering |
+| `index.html` | The whole public board: forum, categories, thread view, blog, shop (hash routing) |
+| `admin.html` | Staff panel: GitHub-token sign-in, owner check, CRUD for threads, blog, shop, categories and settings |
+| `login.html` | Redirect to the admin panel; there is no password login |
+| `404.html` | Not found |
+| `data/board.json` | All content: settings, categories, threads, blog, shop |
+| `css/style.css` | The design system |
+| `js/board.js` | Public rendering, search, Bitcoin payment dialog |
+| `js/admin.js` | Admin auth and commits to GitHub |
 
-## The privacy model
+## Admin panel
 
-- **No account on this site.** There is no password field, no session, no
-  cookie and no user database. GitHub is the identity layer for posting.
-- **No browser storage.** `js/app.js` never calls `localStorage`,
-  `sessionStorage` or `document.cookie`, and makes no network requests.
-- **No third-party assets.** Fonts are system fonts; the favicon is an inline
-  data URI; scripts and styles are local.
-- **Paid content is not hidden here.** Static HTML cannot enforce paid access,
-  so the paid threads live in a private GitHub repository. Payment is handled
-  by an external provider; access is a GitHub team invite.
-- **The composer is local.** It builds a GitHub issue URL or a `mailto:` draft
-  from what you typed. Nothing is sent until you choose one of those.
+1. Create a **fine-grained GitHub token** at
+   <https://github.com/settings/tokens?type=beta> with access to
+   `75ocial/community-forum` and **Contents: Read and write**.
+2. Open <https://75ocial.github.io/community-forum/admin.html>.
+3. Paste the token. It is kept in `sessionStorage` for that tab only, verified
+   against `api.github.com/user`, and must belong to `ownerLogin` in
+   `data/board.json` (currently `ovulndeveloper`). Signing out clears it.
 
-Every page sets a Content-Security-Policy meta tag and uses no inline script
-or event handlers.
+Saving writes `data/board.json` through the GitHub Contents API. Every change
+is a commit, with history and rollback. Pages redeploys in about a minute.
+
+The token is a real credential: use a fine-grained token limited to this one
+repository, never a classic token with account-wide scope, and never paste it
+into a machine you do not control.
 
 ## Shop
 
-Products are defined in the `BOARD.shop` array in `js/app.js`. Set a product's
-`checkout` to a real external checkout URL when the store is live; until then
-the card renders a disabled "Checkout soon" state rather than a fake Buy
-button. The site itself must never process a payment.
+- Prices are in USD, paid in **Bitcoin**. The site displays the address from
+  `settings.bitcoinAddress` and a `bitcoin:` wallet link. It never receives a
+  card, an email or a payment.
+- Set the Bitcoin address in the admin panel under **Settings**. Until it is
+  set, the shop says so and refuses to show a fake checkout.
+- Digital delivery and VIP access are manual or through a private repository.
+  Static HTML cannot enforce paid access - do not try to hide content in
+  JavaScript.
+- `js/board.js` is the only public script. It makes no network requests beyond
+  loading `data/board.json` from this origin.
+
+## Privacy model
+
+- No cookies, no analytics, no third-party scripts or fonts.
+- No account, password, email or member database on this site.
+- The public pages use no browser storage at all. Only the admin panel uses
+  `sessionStorage`, for the GitHub token, by design.
+- The only identity is GitHub's, and the only payment data is what your wallet
+  sends - neither reaches this site.
 
 ## Local preview
 
@@ -52,9 +64,17 @@ python -m http.server 8000
 # http://localhost:8000/
 ```
 
-## Deploy
+## Checks
 
-GitHub Pages serves the `main` branch root. Push to `main`; Pages rebuilds.
+```sh
+python scripts/check_site.py
+```
+
+## Content policy
+
+This board is for original research, tooling and field notes. It does not host
+stolen data, credentials, pirated or "nulled" software, doxxing or live
+malware. The shop sells the owner's own tools, data and services.
 
 ## Licence
 
