@@ -35,18 +35,18 @@ function loadThreads() {
 
     grid.innerHTML = threads.map(t => {
         const cat = categories.find(c => c.id === t.category);
-        const badge = t.access === 'paid' ? 
-            '<span class="paid-badge">Paid</span>' :
-            '<span class="free-badge">Free</span>';
+        const badge = t.access === 'paid' ?
+            '<span class="badge badge-paid">Paid</span>' :
+            '<span class="badge badge-free">Free</span>';
         return `
-            <div class="thread-card">
-                ${badge}
-                <h3>${t.title}</h3>
-                <p>${t.content}</p>
-                <div class="thread-meta">
+            <div class="thread-item">
+                <div class="thread-meta-bar">
+                    ${badge}
                     <span>${cat ? cat.name : ''}</span>
                     <span>${t.author} · ${t.date}</span>
                 </div>
+                <a href="#" class="thread-title">${t.title}</a>
+                <p class="thread-excerpt">${t.content}</p>
             </div>
         `;
     }).join('');
