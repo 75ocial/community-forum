@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - 75ocial Forum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">75ocial Forum</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="blog.html">Blogs</a>
+            <a href="shop.html">Shop</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Shop Section</h1>
+        <p class="subtitle">Browse marketplace items</p>
+
+        <div class="threads-grid" id="shopGrid">
+            <!-- Shop items loaded dynamically -->
+        </div>
+    </div>
+
+    <script>
+        const items = [
+            { name: "Premium Membership", price: "$9.99/mo", desc: "Access to paid/private threads" },
+            { name: "Forum Badge", price: "$4.99", desc: "Custom badge for your profile" }
+        ];
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('shopGrid');
+            grid.innerHTML = items.map(i => `
+                <div class="thread-card">
+                    <h3>${i.name}</h3>
+                    <p>${i.desc}</p>
+                    <div class="thread-meta">
+                        <strong>${i.price}</strong>
+                        <button style="background:#e74c3c;color:#fff;border:none;padding:0.3rem 0.8rem;border-radius:4px;cursor:pointer;">Buy</button>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>
