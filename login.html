@@ -7,42 +7,62 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">75ocial Forum</div>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="categories.html">Categories</a>
-            <a href="blog.html">Blogs</a>
-            <a href="shop.html">Shop</a>
+    <header class="site-header">
+        <div class="wrap" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="site-title">75ocial Forum</a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="blog.html">Blogs</a>
+                <a href="shop.html">Shop</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <div class="container">
-        <h1>Login / Register</h1>
-        <p class="subtitle">Access your account</p>
+    <div class="wrap">
+        <div class="content-area">
+            <h1 class="page-title">Login / Register</h1>
+            <p class="page-subtitle">Access your account</p>
 
-        <div class="thread-card" style="max-width: 400px;">
-            <form id="loginForm">
-                <div style="margin-bottom: 1rem;">
-                    <label>Email <span style="color:red;">*</span></label><br>
-                    <input type="email" id="email" required style="width:100%; padding:0.5rem; margin-top:0.3rem;" placeholder="you@example.com">
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <label>Password <span style="color:red;">*</span></label><br>
-                    <input type="password" id="password" required style="width:100%; padding:0.5rem; margin-top:0.3rem;" placeholder="Password">
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <label>
-                        <input type="checkbox" id="paid"> Paid Member (Access to private/paid threads)
-                    </label>
-                </div>
-                <button type="submit" class="btn-primary" style="width:100%; padding:0.8rem; cursor:pointer; border:none;">Login</button>
-            </form>
-            <p style="margin-top:1rem; text-align:center; color:#7f8c8d;">
-                Don't have an account? <a href="#" style="color:#e74c3c;">Register</a>
-            </p>
+            <div class="create-thread-card" style="max-width: 400px;">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email <span style="color:#e74c3c;">*</span></label>
+                        <input type="email" id="email" required class="form-control" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password <span style="color:#e74c3c;">*</span></label>
+                        <input type="password" id="password" required class="form-control" placeholder="Password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight:normal; display:flex; align-items:center; gap:0.5rem;">
+                            <input type="checkbox" id="paid"> Paid Member (Access to private/paid threads)
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+                <p style="margin-top:1rem; text-align:center; color:#718096;">
+                    Don't have an account? <a href="#" style="color:#e74c3c;">Register</a>
+                </p>
+            </div>
         </div>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h2 class="widget-title">Member Benefits</h2>
+                <ul class="category-list">
+                    <li><a href="#">Access to paid threads</a></li>
+                    <li><a href="#">Create and reply to threads</a></li>
+                    <li><a href="#">Post blogs</a></li>
+                    <li><a href="#">Shop discounts</a></li>
+                </ul>
+            </div>
+        </aside>
     </div>
+
+    <footer>
+        <p>&copy; 2026 75ocial Forum. Made for hackers and developers.</p>
+    </footer>
 
     <script>
         document.getElementById('loginForm').onsubmit = (e) => {
